@@ -1,0 +1,147 @@
+/* Header.css */
+
+.header-custom {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e5e5;
+  padding: 20px 0;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+/* Conteneur greeting + timer */
+.header-right-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* Greeting gauche */
+.user-greeting {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;       
+  color: #1B5E20;         
+}
+.greeting-text {
+  color: #4a4a4a;   /* 🎨 gris foncé visible */
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.user-greeting strong {
+  color: #1B5E20;         
+  font-weight: 600;
+}
+
+
+.flag-img {
+  width: 48px;           
+  height: 32px;           
+  border-radius: 5px;
+  border: 0.5px solid #e0e0e0;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* Timer droite */
+.time-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid #c8e6c9;
+  border-radius: 999px;
+  padding: 5px 16px;
+  font-size: 13px;
+  color: #4a4a4a;
+  font-weight: 500;
+}
+
+.time-badge i {
+  font-size: 14px;
+  color: #4a4a4a;
+}
+
+.time-sep {
+  color: #4a4a4a;
+}
+
+/* Navigation */
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.header-nav .nav-item {
+  color: #4d4d4d;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 400;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.header-nav .nav-item:hover {
+  color: #2d2d2d;
+  background-color: #f4f4f4;
+}
+
+.header-nav .nav-item.active {
+  color: #138A36;
+  font-weight: 500;
+}
+
+.header-nav .nav-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: -0.75rem;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: #138A36;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header-nav {
+    gap: 0.75rem;
+  }
+
+  .header-nav .nav-item {
+    font-size: 0.85rem;
+    padding: 0.4rem 0.5rem;
+  }
+
+  .user-greeting {
+    font-size: 13px;
+    gap: 8px;
+  }
+
+  .flag-img {
+    width: 36px;          
+    height: 24px;         
+  }
+
+  .time-badge {
+    font-size: 12px;
+    padding: 4px 12px;
+  }
+}
+
+@media (max-width: 576px) {
+  .user-greeting strong {
+    display: none;
+  }
+
+  .time-sep,
+  .time-badge span:last-child {
+    display: none;
+  }
+}

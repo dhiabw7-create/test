@@ -1,0 +1,11 @@
+/* .main-content {
+  height: 100%;
+  background: #ffffff;
+} */
+.main-content {
+  flex: 1;          /* ✅ remplace height: 100% */
+  min-height: 0;    /* ✅ obligatoire dans un flex child */
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #ffffff;
+}

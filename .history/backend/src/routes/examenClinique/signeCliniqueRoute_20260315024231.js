@@ -1,0 +1,30 @@
+import express from "express";
+import {
+  createSigneCliniqueController,
+  getSigneCliniqueByNumeroDossierController,
+  updateSigneCliniqueController,
+} from "../../controllers/examenClinique/signeCliniqueController.js";
+import { protect, authorizeMedecin } from "../../middlewares/authMiddleware.js";
+//link validators for signes cliniques not yet implemented
+// import {
+//   validateSignesCliniques,
+//   validateAutreSigneClinique,
+// } from "../../middlewares/validators/examenCliniqueValidator.js";
+
+const router = express.Router();
+
+router.post("/add", protect, authorizeMedecin, createSigneCliniqueController);
+router.get(
+  "/patient/:numeroDossier",
+  protect,
+  authorizeMedecin,
+  getSigneCliniqueByNumeroDossierController,
+);
+router.put(
+  "/update/:id",
+  protect,
+  authorizeMedecin,
+  updateSigneCliniqueController,
+);
+
+export default router;

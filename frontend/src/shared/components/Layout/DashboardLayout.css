@@ -1,0 +1,77 @@
+/* Keep body/html as is */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+/* IMPORTANT: main must NOT be min-height:100vh inside a vh-100 parent */
+main {
+  background-color: #f4f4f4;
+  min-height: 0;           /* changed */
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+  box-sizing: border-box;
+
+  /* allow inner scroll areas to work */
+  overflow: hidden;        /* optional but recommended */
+}
+
+/* Let the workspace shrink inside flex */
+main > div {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 1200px;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  border-radius: 5px;
+
+  /* CRITICAL */
+  min-height: 0;           /* added */
+  overflow: visible;       /* changed from hidden */
+}
+
+/* Let Conclusion page shrink to content to avoid blank footer */
+main > div:has(.pcPage--no-fill) {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  height: auto;
+}
+
+/* Outlet container scrolls */
+.outlet-container {
+  width: 100%;
+  flex: 1;
+  background: white;
+  padding: 1rem;
+  box-sizing: border-box;
+
+  /* CRITICAL */
+  min-height: 0;          /* added */
+  overflow-y: auto;       /* keep */
+}
+
+.outlet-container:has(.pcPage--no-fill) {
+  flex: 0 0 auto;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+}
+
+/* Responsive pour petits écrans */
+@media (max-width: 768px) {
+  main {
+    padding: 0.5rem;
+  }
+
+  main > div {
+    max-width: 100%;
+    border-radius: 0; /* coins droits sur mobile */
+  }
+
+  .outlet-container {
+    padding: 0.5rem;
+  }
+}

@@ -1,0 +1,38 @@
+import express from "express";
+import {
+  createRendezvousController,
+  getRendezvousByNumeroDossierController,
+  getRendezvousByIdController,
+  updateRendezvousController,
+} from "../controllers/rendezVousController.js";
+import { protect, authorizeMedecin } from "../middlewares/authMiddleware.js";
+import {
+  validateCreateRendezVous,
+  validateUpdateRendezVous,
+} from "../middlewares/validators/rendezVousValidator.js";
+
+const router = express.Router();
+
+router.post(
+  "/add",
+  protect,
+  authorizeMedecin,
+  validateCreateRendezVous,
+  createRendezvousController,
+);
+router.get(
+  "/patient/:numeroDossier",
+  protect,
+  authorizeMedecin,
+  getRendezvousByNumeroDossierController,
+);
+router.get("/:id", protect, authorizeMedecin, getRendezvousByIdController);
+router.put(
+  "/update/:id",
+  protect,
+  authorizeMedecin,
+  validateUpdateRendezVous,
+  updateRendezvousController,
+);
+
+export default router;
